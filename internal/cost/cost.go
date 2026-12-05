@@ -42,6 +42,7 @@ var prices = map[string]Price{
 	"anthropic/claude-opus-5-5":    {4.00, 20.00, 0.010, 0, false},
 	"anthropic/claude-fable-5-1":   {10.00, 50.00, 0.010, 0, false},
 	"anthropic/claude-haiku-4-5":   {1.00, 5.00, 0.010, 0, false},
+	"google/gemini-4-neon":         {3.00, 15.00, 0.014, 0, false}, // checked 2026-12-05
 	"google/gemini-3.8-flash":      {0.75, 3.75, 0.014, 0, false},
 	"google/gemini-3.5-flash-lite": {0.30, 2.50, 0.014, 0, false},
 	"google/gemini-4-argon":        {2.00, 10.00, 0.014, 0, false},
@@ -51,6 +52,7 @@ var prices = map[string]Price{
 	"openrouter/perplexity/sonar": {1.00, 1.00, 0, 0.005, false},
 	// From OpenRouter's model list on 2026-11-08. Gemini searches with
 	// Google's own search there, and OpenRouter passes Google's price on.
+	"openrouter/google/gemini-4-neon":         {3.00, 15.00, 0.014, 0, false}, // checked 2026-12-05
 	"openrouter/google/gemini-3.8-flash":      {0.825, 4.125, 0.014, 0, false},
 	"openrouter/google/gemini-3.5-flash-lite": {0.30, 2.50, 0.014, 0, false},
 	"openrouter/google/gemini-4-argon":        {2.00, 10.00, 0.014, 0, false},

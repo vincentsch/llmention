@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `init` and `quick` set up Google's `gemini-4-neon` instead of `gemini-3.8-flash`, directly and through OpenRouter (`google/gemini-4-neon`). It costs more: $3 and $15 per million input and output tokens on both routes, instead of $0.75 and $3.75 from Google directly or $0.825 and $4.125 through OpenRouter. Ten questions in two modes come to about $0.74 for Gemini instead of $0.29 directly or $0.31 through OpenRouter. The price table still knows `gemini-3.8-flash`, so existing `llmention.yaml` files keep their estimate.
+
 ## 0.1.3 - 2026-11-18
 
 - `init` and `quick` set up OpenAI's `gpt-6.2-sol` instead of `gpt-6.1-sol`, directly and through OpenRouter. It costs the same. The price table still knows `gpt-6.1-sol`, so existing `llmention.yaml` files keep their estimate.

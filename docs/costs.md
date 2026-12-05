@@ -55,13 +55,14 @@ web search costs about ten times as much as one without. Check your
 provider's usage page after the first run. Each saved run also records the
 tokens and searches that the provider reported for every answer.
 
-Some examples at the October 2026 prices of the starter models:
+Some examples at the prices of the starter models, checked in October 2026
+and for Gemini in December 2026:
 
 | Run | Requests | Estimate |
 | --- | --- | --- |
 | 10 prompts, OpenAI and Anthropic, two modes | 40 | about $1.72 |
-| 10 prompts, all four starter providers, two modes | 80 | about $2.06, plus Perplexity's fee per request |
-| 10 prompts, all four through OpenRouter, two modes | 80 | about $2.15 |
+| 10 prompts, all four starter providers, two modes | 80 | about $2.52, plus Perplexity's fee per request |
+| 10 prompts, all four through OpenRouter, two modes | 80 | about $2.59 |
 
 The dry run also says what a run every week costs in a year, which is 52 times
 its estimate. For the first size that is about $90.

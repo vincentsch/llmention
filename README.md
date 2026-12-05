@@ -151,8 +151,8 @@ in the terminal, `llmention init` asks for the same details one by one.
 [Writing prompts](docs/prompts.md) has advice on picking questions, and
 `llmention discover` suggests more.
 
-The model names in `llmention.yaml` were current in October 2026, and the
-OpenAI one in November 2026. You can
+The model names in `llmention.yaml` were current in October 2026, the
+OpenAI one in November 2026 and the Gemini one in December 2026. You can
 change them to any model your key can use. [Providers and models](docs/providers.md)
 covers the other providers. It also shows how to use a gateway or a model that
 runs on your own computer.

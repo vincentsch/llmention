@@ -75,6 +75,23 @@ func TestEstimateIsCloseToWhatLiveAnswersCost(t *testing.T) {
 	}
 }
 
+// TestEveryStarterModelHasAPrice keeps the dry run of a fresh project from
+// saying "Estimated cost: unknown" when a starter model changes.
+func TestEveryStarterModelHasAPrice(t *testing.T) {
+	engines := slices.Clone(config.OpenRouterStarterEngines)
+	for _, e := range config.StarterEngines {
+		engines = append(engines, e)
+	}
+	for _, e := range engines {
+		if e.Provider == "mock" {
+			continue
+		}
+		if _, ok := prices[e.Provider+"/"+e.Model]; !ok {
+			t.Errorf("no price for starter model %s/%s", e.Provider, e.Model)
+		}
+	}
+}
+
 func TestEstimateNamesModelsWithoutAPrice(t *testing.T) {
 	plan := &run.Plan{WorkUnits: []run.WorkUnit{{EngineID: "x", Mode: engine.ToolPolicyMemory, Prompt: bestTools}}}
 	est := ForPlan(plan, []config.EngineConfig{{ID: "x", Provider: "openrouter", Model: "meta-llama/llama-4-maverick"}})

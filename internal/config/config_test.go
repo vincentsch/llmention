@@ -456,7 +456,7 @@ func TestStarterOpenRouterAsksTheFourAssistantsThroughOneKey(t *testing.T) {
 		}
 		got = append(got, e.ID+"="+e.Model)
 	}
-	want := "chatgpt=openai/gpt-6.2-sol claude=anthropic/claude-sonnet-5.5 gemini=google/gemini-3.8-flash perplexity=perplexity/sonar"
+	want := "chatgpt=openai/gpt-6.2-sol claude=anthropic/claude-sonnet-5.5 gemini=google/gemini-4-neon perplexity=perplexity/sonar"
 	if strings.Join(got, " ") != want {
 		t.Fatalf("engines = %v", got)
 	}

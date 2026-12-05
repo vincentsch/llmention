@@ -21,16 +21,16 @@ Two engines can use the same provider with different models.
 | --- | --- | --- | --- |
 | `openai` | OpenAI Responses API, with its web search tool | all | `gpt-6.2-sol` |
 | `anthropic` | Anthropic Messages API, with its web search tool | no web search, web search, provider default | `claude-sonnet-5-5` |
-| `google` | Gemini Interactions API, with Google Search | no web search, web search, forced web search, provider default | `gemini-3.8-flash` |
+| `google` | Gemini Interactions API, with Google Search | no web search, web search, forced web search, provider default | `gemini-4-neon` |
 | `perplexity` | Perplexity Sonar API (see [Perplexity](#perplexity)) | no web search, web search, forced web search, provider default | `sonar` |
 | `openrouter` | OpenRouter, with its web search tool (see [OpenRouter](#openrouter)) | no web search, web search, provider default | any model on OpenRouter |
 | `openai-compatible` | Any Chat Completions API at `base_url` | no web search, provider default | the server's model name |
 | `mock` | Made-up answers for demos and tests, no network | all | `demo` |
 
 `llmention init` and `quick` write the starter models. They were current on the
-providers' model pages in October 2026, and OpenAI's in November 2026.
-Providers release new models every few months, and you can change the id to
-any model your key can use.
+providers' model pages in October 2026, OpenAI's in November 2026 and
+Google's in December 2026. Providers release new models every few months, and
+you can change the id to any model your key can use.
 
 For cheaper runs, llmention's price table also knows these smaller models:
 
@@ -57,6 +57,15 @@ own provider's search there.
 OpenAI's starter model is `gpt-6.2-sol` since November 2026. It uses the same
 API and web search tool as `gpt-6.1-sol` and costs the same, but llmention has
 not sent it real requests yet.
+
+Google's starter model is `gemini-4-neon` (`google/gemini-4-neon` on
+OpenRouter) since December 2026. It uses the same API and Google Search as
+`gemini-3.8-flash`. On December 5, 2026, it answered one real request through
+OpenRouter in the web search mode, from memory without searching. It costs
+more: $3 per million input tokens and $15 per million output tokens on both
+routes, against $0.75 and $3.75 for `gemini-3.8-flash` from Google directly and
+$0.825 and $4.125 through OpenRouter. The price table still knows
+`gemini-3.8-flash`.
 
 The `google` provider, which talks to Google's own API, has so far only been
 checked against a rejected key. The `perplexity` provider, which talks to
@@ -137,7 +146,7 @@ engines:
     key_env: OPENROUTER_API_KEY
   - id: gemini
     provider: openrouter
-    model: google/gemini-3.8-flash
+    model: google/gemini-4-neon
     key_env: OPENROUTER_API_KEY
   - id: perplexity
     provider: openrouter
@@ -145,9 +154,9 @@ engines:
     key_env: OPENROUTER_API_KEY
 ```
 
-In the web search mode the model decides whether to search. In the live
-check, Gemini answered two general questions from memory and searched for
-two questions about recent releases and prices. Gemini's citations link
+In the web search mode the model decides whether to search. In the November 8
+live check, `google/gemini-3.8-flash` answered two general questions from
+memory and searched for two questions about recent releases and prices. Gemini's citations link
 through a Google redirect (`vertexaisearch.cloud.google.com`), and llmention
 counts each one for the site named in its title.
 
